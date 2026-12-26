@@ -1,0 +1,26 @@
+groups:
+  - name: gestion-projet
+    rules:
+      - alert: BackendIndisponible
+        expr: up{job="backend-k8s"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Le backend déployé dans Kubernetes ne répond plus"
+
+      - alert: ErreursHttp5xx
+        expr: sum by (job) (rate(http_server_requests_seconds_count{status=~"5.."}[5m])) > 0.1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Erreurs 5xx sur {{ $labels.job }}"
+
+      - alert: MemoireVMSaturee
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Moins de 10 % de mémoire disponible sur la VM"

@@ -1,0 +1,10 @@
+.env
+kubeconfig
+**/target/
+**/node_modules/
+**/dist/
+**/coverage/
+.vagrant/
+.sonar/
+.scannerwork/
+.angular/

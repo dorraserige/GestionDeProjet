@@ -1,0 +1,36 @@
+# Supervision. Le réseau "host" permet à Prometheus de joindre à la fois
+# Jenkins (service de la VM), les conteneurs Compose et le nœud Minikube.
+services:
+  prometheus:
+    image: prom/prometheus:v3.13.7
+    container_name: prometheus
+    network_mode: host
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alert-rules.yml:/etc/prometheus/alert-rules.yml:ro
+      - prometheus-data:/prometheus
+    restart: unless-stopped
+
+  node-exporter:
+    image: prom/node-exporter:v1.13.1
+    container_name: node-exporter
+    network_mode: host
+    pid: host
+    command: ["--path.rootfs=/host"]
+    volumes:
+      - /:/host:ro
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.0.16
+    container_name: grafana
+    network_mode: host
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:

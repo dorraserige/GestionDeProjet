@@ -1,0 +1,9 @@
+workflow-aggregator
+git
+maven-plugin
+sonar
+docker-workflow
+credentials-binding
+junit
+pipeline-stage-view
+prometheus
